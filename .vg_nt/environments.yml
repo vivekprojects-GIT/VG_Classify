@@ -1,0 +1,8 @@
+environments:
+- type: aws
+  awsAccounts:
+  - vg-nt-eng
+  - vg-nt-test
+  - vg-nt-prod
+  awsRegions:
+  - us-east-1

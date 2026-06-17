@@ -1,0 +1,9 @@
+{
+  "version": "2.0",
+  "routeKey": "POST /turn",
+  "rawPath": "/turn",
+  "headers": { "content-type": "application/json" },
+  "requestContext": { "http": { "method": "POST", "path": "/turn" } },
+  "body": "{\"user_id\":\"demo-user-1\",\"session_id\":\"session-001\",\"classification\":{\"intent\":\"Decision\"},\"signals\":[]}",
+  "isBase64Encoded": false
+}

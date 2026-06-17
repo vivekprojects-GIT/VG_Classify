@@ -1,0 +1,39 @@
+# NOTE (public repo): team metadata, account names, and network requirement
+# are placeholders. Restore the real internal values before deploying.
+team:
+  appPrefix: VG_NT
+  LOB: VG_NT
+  costCenter: '0000'
+  supportEmail: vg-nt-team@example.com
+function:
+  name: vg-nt-classify
+  defaultRegion: US_EAST_1
+  runtime: python3.14
+  handler: main.handler
+  zipFileName: lambda-function.zip
+  alarmLambdaFailureRateMode: disabled
+  tracingConfig: Active
+  architectures: arm64
+  networkRequirements:
+  - vg-nt-https
+  touchpoints:
+    # TODO: classify is triggered by API Gateway (HTTP API, $default). Set the
+    # trigger to the platform's API-Gateway touchpoint type (the hello-world
+    # template ships these as `none`). Also needs, per the platform schema:
+    #   env: APE_TABLE_PREFIX=ape_dev_, APE_REWARD_SQS_URL, LOG_LEVEL
+    #   IAM: DynamoDB R/W on ape_dev_{config,bandit_state,turn_record}(+index),
+    #        sqs:SendMessage on ape-reward, CloudWatch Logs
+    trigger:
+      type: none
+    input:
+      type: none
+    output:
+      type: none
+    notification:
+      type: none
+    dlq:
+      type: none
+  runConfigurations:
+    my-configuration:
+      action: invoke-function
+      payloadFile: run-configuration-payloads/payload.json

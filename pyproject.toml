@@ -1,0 +1,37 @@
+[project]
+name = "vg-nt-classify"
+version = "0.0.1"
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool]
+
+[tool.pytest]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+python_files = ["*_test.py"]
+
+[tool.coverage]
+
+[tool.coverage.report]
+show_missing = true
+# Org standard is 100. Our app is not yet at 100% line coverage, so leaving
+# this at 100 will FAIL the coverage gate until more tests are added. Lower
+# it (e.g. 80) for the POC, or add tests, before wiring coverage into CI.
+fail_under = 100.0
+
+[tool.setuptools]
+
+[tool.setuptools.package-data]
+"*" = ["*.csv", "*.json"]
+
+[tool.mypy]
+mypy_path = "src"
+
+[tool.ruff]
+
+[tool.ruff.lint]
+select = ["E", "F", "B"]
